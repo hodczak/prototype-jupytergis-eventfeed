@@ -15,6 +15,7 @@ import {
   IAnnotationModel,
   IJGISFormSchemaRegistryToken,
   IAnnotationToken,
+  newDocuments,
 } from '@jupytergis/schema';
 import {
   JupyterFrontEnd,
@@ -231,6 +232,8 @@ export const notebookRendererPlugin: JupyterFrontEndPlugin<void> = {
               content: btoa(DEFAULT_JGIS_DOCUMENT_CONTENT),
               format: 'base64',
             });
+            // The event feed reports the first view of this map as created.
+            newDocuments.register(localPath);
           }
         } else {
           // If the user did not provide a path, do not create
